@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de consumo eléctrico: cuánto gasta cada electrodoméstico</title>
+<meta name="description" content="Calcula gratis cuánto gasta en euros cada electrodoméstico (aire acondicionado, radiador, secadora, horno, freidora de aire…) al día, al mes y al año con tu precio del kWh.">
+<link rel="canonical" href="https://ivanmiazoso.github.io/calculadora-consumo-electrico/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Calculadora de consumo eléctrico: cuánto gasta cada electrodoméstico">
+<meta property="og:description" content="Calcula gratis cuánto gasta en euros cada electrodoméstico (aire acondicionado, radiador, secadora, horno, freidora de aire…) al día, al mes y al año con tu precio del kWh.">
+<meta property="og:url" content="https://ivanmiazoso.github.io/calculadora-consumo-electrico/">
+<meta property="og:image" content="https://ivanmiazoso.github.io/calculadora-consumo-electrico/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b6bcb">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de consumo eléctrico", "url": "https://ivanmiazoso.github.io/calculadora-consumo-electrico/", "description": "Calcula gratis cuánto gasta en euros cada electrodoméstico (aire acondicionado, radiador, secadora, horno, freidora de aire…) al día, al mes y al año con tu precio del kWh.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "es-ES", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el consumo de un electrodoméstico?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica su potencia en kilovatios (vatios ÷ 1.000) por las horas de uso: el resultado son kWh. Multiplica los kWh por el precio del kWh de tu factura y obtienes el coste en euros."}}, {"@type": "Question", "name": "¿Cuánto cuesta el kWh de luz?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de tu tarifa y de la hora. En el mercado regulado (PVPC) el precio cambia cada hora; en el mercado libre suele ser fijo. Mira el término de energía en tu factura y escríbelo en la calculadora (por defecto usamos 0,15 €/kWh como referencia orientativa)."}}, {"@type": "Question", "name": "¿Qué electrodoméstico gasta más luz?", "acceptedAnswer": {"@type": "Answer", "text": "Los que generan calor o frío: radiadores eléctricos, termos, secadoras, hornos y aire acondicionado. Un radiador de 2.000 W encendido 4 horas al día consume unos 240 kWh al mes."}}, {"@type": "Question", "name": "¿La potencia de la etiqueta es el consumo real?", "acceptedAnswer": {"@type": "Answer", "text": "Es el máximo. Aparatos con termostato (frigorífico, radiador, aire inverter, termo) no consumen la potencia máxima todo el rato, así que el gasto real suele ser menor. Ajusta las horas para reflejar el tiempo efectivo."}}, {"@type": "Question", "name": "¿Cuánto gasta un aparato en modo espera (stand-by)?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente entre 0,5 y 5 W. Parece poco, pero varios aparatos en espera todo el año pueden sumar decenas de euros."}}, {"@type": "Question", "name": "¿Me compensa cambiar a un aparato más eficiente?", "acceptedAnswer": {"@type": "Answer", "text": "Usa la calculadora con la potencia del aparato actual y la del nuevo: la diferencia anual en euros te dice en cuántos años amortizas la compra."}}]}</script>
+
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./">💡 Consumo Eléctrico</a></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="badge">Gratis · Al instante</span>
+<h1>Calculadora de consumo eléctrico</h1>
+<p class="lead">Descubre cuánto te cuesta en euros cada electrodoméstico al día, al mes y al año, y cuánto gasta toda tu casa.</p>
+</section>
+<p id="gracias" class="note hidden">✅ ¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.</p>
+
+<div class="ad-slot" data-slot="top"></div>
+<section class="card">
+<h2>Calcula un aparato</h2>
+<div class="grid">
+<div><label for="w">Potencia (vatios, W)</label><input id="w" type="number" min="0" value="2000"></div>
+<div><label for="h">Horas de uso al día</label><input id="h" type="number" min="0" step="0.1" value="4"></div>
+<div><label for="p">Precio del kWh (€)</label><input id="p" type="number" min="0" step="0.001" value="0.15"><div class="hint">Lo encontrarás en tu factura (término de energía).</div></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="muted">Coste al mes</div><div class="big" id="r-mes">–</div>
+<div class="kv"><div>Consumo diario</div><div id="r-kwh">–</div><div>Coste al día</div><div id="r-dia">–</div><div>Coste al año</div><div id="r-ano">–</div></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Calcula el gasto de toda tu casa</h2>
+<p class="muted">Marca los aparatos que usas y ajusta potencia y horas. Se usa el precio del kWh de arriba.</p>
+<div class="table-scroll"><table id="casa"><thead><tr><th></th><th>Aparato</th><th>W</th><th>h/día</th><th class="num">€/mes</th><th></th></tr></thead><tbody><tr><td><input type="checkbox" class="on" aria-label="Incluir Radiador eléctrico / calefactor"></td><td>Radiador eléctrico / calefactor</td><td><input class="w" style="width:78px" type="number" min="0" value="2000" aria-label="Vatios Radiador eléctrico / calefactor"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="4" aria-label="Horas al día Radiador eléctrico / calefactor"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="radiador bajo consumo">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Aire acondicionado (inverter)"></td><td>Aire acondicionado (inverter)</td><td><input class="w" style="width:78px" type="number" min="0" value="1000" aria-label="Vatios Aire acondicionado (inverter)"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="5" aria-label="Horas al día Aire acondicionado (inverter)"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="aire acondicionado inverter">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Termo eléctrico"></td><td>Termo eléctrico</td><td><input class="w" style="width:78px" type="number" min="0" value="1500" aria-label="Vatios Termo eléctrico"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="2" aria-label="Horas al día Termo eléctrico"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="termo electrico bajo consumo">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Secadora"></td><td>Secadora</td><td><input class="w" style="width:78px" type="number" min="0" value="2500" aria-label="Vatios Secadora"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="0.5" aria-label="Horas al día Secadora"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="secadora bomba de calor">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Lavadora" checked></td><td>Lavadora</td><td><input class="w" style="width:78px" type="number" min="0" value="800" aria-label="Vatios Lavadora"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="0.7" aria-label="Horas al día Lavadora"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="lavadora clase A">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Lavavajillas"></td><td>Lavavajillas</td><td><input class="w" style="width:78px" type="number" min="0" value="1200" aria-label="Vatios Lavavajillas"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="0.7" aria-label="Horas al día Lavavajillas"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="lavavajillas clase A">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Horno"></td><td>Horno</td><td><input class="w" style="width:78px" type="number" min="0" value="2200" aria-label="Vatios Horno"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="0.4" aria-label="Horas al día Horno"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="horno electrico">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Vitrocerámica / inducción" checked></td><td>Vitrocerámica / inducción</td><td><input class="w" style="width:78px" type="number" min="0" value="1800" aria-label="Vatios Vitrocerámica / inducción"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="1" aria-label="Horas al día Vitrocerámica / inducción"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="placa induccion">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Freidora de aire"></td><td>Freidora de aire</td><td><input class="w" style="width:78px" type="number" min="0" value="1500" aria-label="Vatios Freidora de aire"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="0.4" aria-label="Horas al día Freidora de aire"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="freidora de aire">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Microondas"></td><td>Microondas</td><td><input class="w" style="width:78px" type="number" min="0" value="1000" aria-label="Vatios Microondas"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="0.2" aria-label="Horas al día Microondas"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="microondas">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Frigorífico (consumo medio)" checked></td><td>Frigorífico (consumo medio)</td><td><input class="w" style="width:78px" type="number" min="0" value="100" aria-label="Vatios Frigorífico (consumo medio)"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="24" aria-label="Horas al día Frigorífico (consumo medio)"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="frigorifico clase A">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Televisor LED 50"" checked></td><td>Televisor LED 50"</td><td><input class="w" style="width:78px" type="number" min="0" value="100" aria-label="Vatios Televisor LED 50""></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="4" aria-label="Horas al día Televisor LED 50""></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="televisor led eficiente">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Ordenador de sobremesa"></td><td>Ordenador de sobremesa</td><td><input class="w" style="width:78px" type="number" min="0" value="200" aria-label="Vatios Ordenador de sobremesa"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="5" aria-label="Horas al día Ordenador de sobremesa"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="ordenador bajo consumo">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Portátil"></td><td>Portátil</td><td><input class="w" style="width:78px" type="number" min="0" value="60" aria-label="Vatios Portátil"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="6" aria-label="Horas al día Portátil"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="portatil">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Deshumidificador"></td><td>Deshumidificador</td><td><input class="w" style="width:78px" type="number" min="0" value="300" aria-label="Vatios Deshumidificador"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="6" aria-label="Horas al día Deshumidificador"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="deshumidificador">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Bombilla LED" checked></td><td>Bombilla LED</td><td><input class="w" style="width:78px" type="number" min="0" value="9" aria-label="Vatios Bombilla LED"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="5" aria-label="Horas al día Bombilla LED"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="bombilla led">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Router wifi" checked></td><td>Router wifi</td><td><input class="w" style="width:78px" type="number" min="0" value="10" aria-label="Vatios Router wifi"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="24" aria-label="Horas al día Router wifi"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="router wifi">ver eficientes</a></td></tr><tr><td><input type="checkbox" class="on" aria-label="Incluir Plancha"></td><td>Plancha</td><td><input class="w" style="width:78px" type="number" min="0" value="2200" aria-label="Vatios Plancha"></td><td><input class="h" style="width:64px" type="number" min="0" step="0.1" value="0.3" aria-label="Horas al día Plancha"></td><td class="num c-mes">–</td><td style="white-space:nowrap"><a data-amazon="plancha vapor">ver eficientes</a></td></tr></tbody></table></div>
+<div class="result"><div class="muted">Total aparatos marcados</div><div class="big" id="r-casa">0,00 €/mes</div><div class="hint" id="r-casa-ano"></div></div>
+<p class="disclosure" data-amazon-disclosure>Los enlaces «ver eficientes» llevan a Amazon. Como afiliado de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+</section>
+
+<div class="ad-slot" data-slot="mid"></div>
+
+<section class="cta" data-lead-box>
+<h2>¿Pagas demasiado de luz?</h2>
+<p>Déjanos tu email y te enviamos una revisión gratuita de tu tarifa y potencia contratada con ideas para ahorrar.</p>
+<form data-lead>
+<div class="grid">
+<div><label for="l-email">Email</label><input id="l-email" name="email" type="email" required></div>
+<div><label for="l-fact">Importe medio de tu factura (€)</label><input id="l-fact" name="factura" type="number"></div>
+</div>
+<input type="hidden" name="origen" value="consumo-electrico">
+<p><label><input type="checkbox" required style="width:auto"> Acepto la <a href="privacidad.html" style="color:#fff">política de privacidad</a>.</label></p>
+<button type="submit">Quiero ahorrar</button>
+</form>
+</section>
+
+<section class="card">
+<h2>Trucos rápidos para pagar menos luz</h2>
+<ul>
+<li><strong>Desplaza el consumo a horas valle</strong> (de 0 a 8 h y fines de semana) si tienes tarifa con discriminación horaria o PVPC.</li>
+<li><strong>Ajusta la potencia contratada</strong>: pagar por más kW de los que usas encarece el término fijo todos los meses.</li>
+<li><strong>Termostato a 20 °C en invierno y 26 °C en verano</strong>: cada grado de más o de menos puede subir el consumo de climatización alrededor de un 7%.</li>
+<li><strong>Secadora con bomba de calor</strong> y lavadora a 30 °C: la mayor parte del consumo de lavar es calentar el agua.</li>
+<li><strong>Apaga el stand-by</strong> con regletas con interruptor.</li>
+</ul>
+</section>
+<section class="card"><h2>Preguntas frecuentes</h2><details><summary>¿Cómo se calcula el consumo de un electrodoméstico?</summary><p>Multiplica su potencia en kilovatios (vatios ÷ 1.000) por las horas de uso: el resultado son kWh. Multiplica los kWh por el precio del kWh de tu factura y obtienes el coste en euros.</p></details><details><summary>¿Cuánto cuesta el kWh de luz?</summary><p>Depende de tu tarifa y de la hora. En el mercado regulado (PVPC) el precio cambia cada hora; en el mercado libre suele ser fijo. Mira el término de energía en tu factura y escríbelo en la calculadora (por defecto usamos 0,15 €/kWh como referencia orientativa).</p></details><details><summary>¿Qué electrodoméstico gasta más luz?</summary><p>Los que generan calor o frío: radiadores eléctricos, termos, secadoras, hornos y aire acondicionado. Un radiador de 2.000 W encendido 4 horas al día consume unos 240 kWh al mes.</p></details><details><summary>¿La potencia de la etiqueta es el consumo real?</summary><p>Es el máximo. Aparatos con termostato (frigorífico, radiador, aire inverter, termo) no consumen la potencia máxima todo el rato, así que el gasto real suele ser menor. Ajusta las horas para reflejar el tiempo efectivo.</p></details><details><summary>¿Cuánto gasta un aparato en modo espera (stand-by)?</summary><p>Normalmente entre 0,5 y 5 W. Parece poco, pero varios aparatos en espera todo el año pueden sumar decenas de euros.</p></details><details><summary>¿Me compensa cambiar a un aparato más eficiente?</summary><p>Usa la calculadora con la potencia del aparato actual y la del nuevo: la diferencia anual en euros te dice en cuántos años amortizas la compra.</p></details></section>
+
+</main>
+<footer><div class="wrap">
+<p>Herramienta gratuita e informativa. No sustituye el asesoramiento profesional. Los cálculos se hacen en tu navegador: no guardamos tus datos.</p>
+<p><a href="privacidad.html">Privacidad y cookies</a> · Actualizado: diciembre de 2026</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
